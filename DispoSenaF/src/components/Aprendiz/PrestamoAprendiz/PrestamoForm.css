@@ -1,0 +1,430 @@
+:root {
+  /* Paleta de Colores */
+  --color-primary: #00AF00;
+  --color-primary-dark: #008a00;
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-text-input: #334155;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-hover: #f1f5f9;
+  --color-border: #cbd5e1;
+  --color-border-light: #e2e8f0;
+  --color-error: #d32f2f;
+  --color-error-bg: rgba(244, 67, 54, 0.1);
+  --color-success: #2e7d32;
+  --color-success-bg: rgba(46, 125, 50, 0.2);
+
+  /* Sombra y Bordes */
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-focus: 0 0 0 3px rgba(0, 175, 1, 0.2);
+  --border-radius-md: 8px;
+  --border-radius-lg: 15px;
+
+  /* Transiciones */
+  --transition-fast: all 0.2s ease-in-out;
+}
+
+/* ==========================================================================
+   1. Contenedor Principal
+   ========================================================================== */
+.prestamo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. Tarjeta del Formulario
+   ========================================================================== */
+.prestamo-card {
+  background-color: var(--color-bg-primary);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem;
+  border-radius: var(--border-radius-lg);
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 1px solid var(--color-border-light);
+  box-sizing: border-box;
+  animation: fadeInUp 0.5s ease-out forwards; /* Animación para la tarjeta */
+}
+
+/* ==========================================================================
+   3. Tipografía
+   ========================================================================== */
+.form-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.prestamo-icon {
+  font-size: 3rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   4. Formulario y Controles
+   ========================================================================== */
+.prestamo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  position: relative;
+}
+
+.form-group label {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.prestamo-form input,
+.prestamo-form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-secondary);
+  font-size: 0.95rem;
+  color: var(--color-text-input);
+  outline: none;
+  box-sizing: border-box;
+  transition: var(--transition-fast);
+}
+
+.prestamo-form input::placeholder,
+.prestamo-form textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.prestamo-form input:focus,
+.prestamo-form select:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+  background-color: var(--color-bg-primary);
+}
+
+.prestamo-form select {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   5. Botones
+   ========================================================================== */
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.submit-btn {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-bg-primary);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: var(--transition-fast);
+}
+
+.submit-btn:hover:not(:disabled) {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.submit-btn.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: var(--transition-fast);
+  min-width: 140px;
+}
+
+.clear-btn:hover {
+  background-color: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   6. Mensajes y Errores
+   ========================================================================== */
+.prestamo-message {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.prestamo-message.success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
+}
+
+.prestamo-message.error {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+}
+
+.error-message {
+  color: var(--color-error);
+  font-size: 13px;
+  margin-top: 5px;
+  text-align: left;
+}
+
+/* ==========================================================================
+   7. Estilos para Modales
+   ========================================================================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 1rem;
+  animation: fadeIn 0.3s ease-out forwards; /* Animación para el fondo del modal */
+}
+
+.modal-content {
+  background-color: var(--color-bg-primary);
+  padding: 2rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+  max-height: 90vh;
+  animation: scaleIn 0.3s ease-out forwards; /* Animación para el contenido del modal */
+}
+
+.modal-title {
+  color: var(--color-text-primary);
+  margin-top: 0;
+  font-size: 1.5rem;
+}
+
+.modal-text {
+  color: var(--color-text-secondary);
+  line-height: 1.6; 
+  font-size: 1rem;
+}
+
+.modal-icon-success {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.modal-details {
+  background-color: var(--color-bg-secondary);
+  padding: 1rem;
+  border-radius: var(--border-radius-md);
+  margin: 1.5rem 0;
+  color: var(--color-text-input);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.modal-button {
+  padding: 0.8rem 1.5rem;
+  color: var(--color-bg-primary);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: var(--transition-fast);
+}
+
+.modal-button-confirm {
+  background-color: var(--color-primary);
+}
+
+.modal-button-confirm:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.modal-button-cancel {
+  background-color: var(--color-text-muted);
+}
+
+.modal-button-cancel:hover {
+  background-color: var(--color-text-secondary);
+}
+
+.error-list {
+  background-color: var(--color-error-bg);
+  padding: 1rem;
+  border-radius: var(--border-radius-md);
+  margin: 1.5rem 0;
+  border: 1px solid var(--color-error);
+}
+
+.error-item {
+  color: var(--color-error);
+  margin: 8px 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   8. Utilidades y Ocultar Scroll
+   ========================================================================== */
+.text-center {
+  text-align: center;
+}
+
+/* Ocultar barra de scroll */
+.prestamo-card, .modal-content {
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE 10+ */
+}
+.prestamo-card::-webkit-scrollbar,
+.modal-content::-webkit-scrollbar {
+  display: none; /* Safari y Chrome */
+}
+
+/* ==========================================================================
+   9. Animaciones
+   ========================================================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aplicar animación a elementos del formulario */
+.form-title,
+.form-subtitle,
+.prestamo-icon,
+.form-group,
+.button-group {
+  /* Inicia invisible para que la animación de entrada funcione */
+  opacity: 0; 
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Retrasos para un efecto escalonado y elegante */
+.prestamo-icon {
+  animation-delay: 0.1s;
+}
+
+.form-title {
+  animation-delay: 0.2s;
+}
+
+.form-subtitle {
+  animation-delay: 0.3s;
+}
+
+/* Seleccionamos los form-group para animarlos secuencialmente */
+.prestamo-form .form-group:nth-of-type(1) { animation-delay: 0.4s; }
+.prestamo-form .form-group:nth-of-type(2) { animation-delay: 0.5s; }
+.prestamo-form .form-group:nth-of-type(3) { animation-delay: 0.6s; }
+.prestamo-form .form-group:nth-of-type(4) { animation-delay: 0.7s; }
+
+.button-group {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}button-group {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

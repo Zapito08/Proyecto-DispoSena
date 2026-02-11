@@ -1,0 +1,2 @@
+-- Migración DESACTIVADA: anteriormente añadía la columna `nombre_usuario`.
+-- Fue revertida por petición del equipo. Este archivo se mantiene solo como historial.

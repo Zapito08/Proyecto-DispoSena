@@ -1,0 +1,135 @@
+.eliminar-usuario {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  padding: 50px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 400px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  animation: slideUp 0.6s ease forwards;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.eliminar-usuario h2 {
+  margin-bottom: 1rem;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.eliminar-usuario form {
+  margin-left: -25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.eliminar-usuario input {
+  width: 90%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.1);
+  background: rgba(224, 223, 223, 0.486);
+  font-size: 0.95rem;
+  color: #ffffff;
+  outline: none;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.eliminar-usuario input:focus {
+  transform: scale(1.01);
+  background:  rgba(0, 0, 0, 0.486);
+}
+
+.eliminar-usuario button {
+  width: 40%;
+  align-self: center;
+  background-color: #13ad41;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.eliminar-usuario button:hover {
+  background-color: #da1803;
+  transform: scale(1.05);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) perspective(1000px) rotateX(4deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) perspective(1000px) rotateX(0deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .eliminar-usuario {
+    width: 95%;
+    padding: 15px;
+  }
+
+  .eliminar-usuario h2 {
+    font-size: 1.2rem;
+  }
+}
+
+.eliminar-usuario {
+  max-width: 400px;
+  margin: 20px auto;
+  font-family: Arial, sans-serif;
+}
+
+.eliminar-usuario input, 
+.eliminar-usuario select, 
+.eliminar-usuario button {
+  display: block;
+  margin: 10px 0;
+  padding: 10px;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.confirmacion {
+  color: #c0392b;
+  font-weight: bold;
+  animation: parpadeo 1.5s infinite;
+}
+
+.mensaje-exito {
+  color: green;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.mensaje-exito.animar {
+  opacity: 1;
+}
+
+.mensaje-error {
+  color: red;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}

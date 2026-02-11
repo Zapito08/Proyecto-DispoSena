@@ -1,0 +1,432 @@
+* ------------------------------------------------------------------- */
+/* 1. ESTRUCTURA BASE                                                  */
+/* ------------------------------------------------------------------- */
+
+.sidebar-aprendiz {
+  width: 260px;
+  background: #ffffff; 
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0; 
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  transition: width 0.35s ease-in-out;
+  z-index: 1000;
+}
+
+/* Encabezado */
+.sidebar-header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #e2e8f0;
+  color: #00AF00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sidebar-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.sena-logo {
+  height: 45px; /* Ajusta la altura del logo */
+  transition: height 0.3s ease;
+  margin-left: auto;
+}
+
+.sidebar-nav {
+  flex-grow: 1;
+  padding-top: 10px; 
+}
+
+.sidebar-nav ul,
+.sidebar-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------- */
+/* 2. ESTILO DE ENLACES GENERALES                                      */
+/* ------------------------------------------------------------------- */
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 15px 25px;
+  color: #64748b;
+  text-decoration: none;
+  font-size: 15px;
+  transition: background 0.3s, color 0.3s;
+  border-left: 4px solid transparent;
+  margin: 5px 10px;
+  border-radius: 8px;
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus {
+  background: #f1f5f9;
+  color: #008a00;
+}
+
+.sidebar-icon {
+  margin-right: 15px;
+  font-size: 22px; 
+  min-width: 25px; 
+  color: #00AF00;
+  display: flex; 
+  justify-content: center; 
+  transition: transform 0.35s ease-in-out;
+}
+
+.sidebar-link.active {
+  background: #f0fdf4;
+  color: #007a00; 
+  font-weight: 600;
+  border-left: 4px solid #00AF00;
+}
+
+/* ------------------------------------------------------------------- */
+/* 3. FOOTER Y LOGOUT                                                  */
+/* ------------------------------------------------------------------- */
+
+.sidebar-footer {
+  padding: 10px 0;
+  border-top: 1px solid #f1f5f9;
+}
+
+.logout-button {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------- */
+/* 4. ESTILOS ESPECÍFICOS DE COORDINADOR (Submenú)                     */
+/* ------------------------------------------------------------------- */
+
+.has-submenu.active-parent > .sidebar-link {
+  background: #f1f5f9; 
+  color: #008a00;
+}
+
+.submenu { 
+  max-height: 0; 
+  overflow: hidden; 
+  transition: max-height 0.3s ease-in-out; 
+  background-color: #f8fafc;
+}
+.has-submenu.open > .submenu { 
+  max-height: 200px; 
+}
+
+.submenu .sidebar-link { 
+  padding-left: 40px;
+  margin: 2px 10px;
+}
+
+.has-submenu > .sidebar-link { 
+  justify-content: space-between; 
+}
+.submenu-arrow { 
+  transition: transform 0.3s ease; 
+}
+.has-submenu.open .submenu-arrow { 
+  transform: rotate(180deg); 
+}
+
+/* ------------------------------------------------------------------- */
+/* 5. ESTILOS COLAPSADOS                                               */
+/* ------------------------------------------------------------------- */
+
+.sidebar-aprendiz.collapsed {
+  width: 80px; 
+}
+
+.sidebar-aprendiz.collapsed .sidebar-title,
+.sidebar-aprendiz.collapsed .sidebar-link span,
+.sidebar-aprendiz.collapsed .submenu-arrow {
+  display: none;
+}
+
+.sidebar-aprendiz.collapsed .sidebar-link {
+  justify-content: center;
+}
+
+.sidebar-aprendiz.collapsed .sidebar-icon {
+  margin-right: 0;
+  transform: rotate(360deg);
+}
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+/* =========================
+    Variables
+========================== */
+:root {
+  --sidebar-bg: #ffffff;
+  --sidebar-width-open: 250px;
+  --sidebar-width-closed: 80px;
+  --text-primary: #374151;
+  --text-secondary: #6b7280;
+  --verde-sena: #39a900;
+  --verde-sena-hover: #eef7eb;
+  --border-color: #f3f4f6;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+    Contenedor Principal del Sidebar
+========================== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--sidebar-bg);
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  border-right: 1px solid var(--border-color);
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: var(--sidebar-width-open);
+  font-family: 'Nunito', sans-serif;
+}
+
+.sidebar.closed {
+  width: var(--sidebar-width-closed);
+}
+
+/* =========================
+    Header (Logo y Bienvenida)
+========================== */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+
+}
+
+.sidebar-logo {
+  flex-shrink: 0;
+}
+
+.sena-logo { /* Asegura que el logo SENA se vea bien */
+  height: 40px; 
+}
+
+.welcome-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar.closed .welcome-text {
+  opacity: 0;
+}
+
+/* =========================
+    Navegación
+========================== */
+.sidebar-nav {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem; /* Aumentamos el margen vertical */
+  margin: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  text-decoration: none; /* Para enlaces */
+}
+
+.sidebar-nav-item:hover,
+.sidebar-nav-item.active { /* Se usa .active para los links activos */
+  background-color: var(--verde-sena-hover);
+  color: var(--verde-sena);
+}
+
+/* Iconos */
+.sidebar-nav-item .icon {
+  flex-shrink: 0;
+  color: var(--text-primary); /* Base color */
+  font-size: 22px; /* Aumenta el tamaño del ícono */
+}
+
+.sidebar-nav-item:hover .icon,
+.sidebar-nav-item.active .icon {
+  color: var(--verde-sena); /* Color verde en hover/activo */
+}
+
+/* Texto */
+.sidebar-nav-item .text {
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+/* Estilos Colapsados - Navegación */
+.sidebar.closed .sidebar-nav-item {
+  justify-content: center;
+  padding: 0.9rem 0;
+}
+
+.sidebar.closed .text {
+  opacity: 0;
+  width: 0;
+}
+
+/* =========================
+    Submenú (Específico de Coordinador)
+========================== */
+.has-submenu > .sidebar-nav-item { 
+  justify-content: space-between; 
+}
+
+/* Estilo para el padre de un submenú activo */
+.has-submenu.active-parent > .sidebar-nav-item {
+  background-color: var(--verde-sena-hover); 
+  color: var(--verde-sena);
+}
+
+.submenu { 
+  max-height: 0; 
+  overflow: hidden; 
+  transition: max-height 0.3s ease-in-out; 
+  background-color: #fcfdfe; /* Fondo muy claro para el submenú */
+}
+.has-submenu.open > .submenu { 
+  max-height: 250px; 
+}
+
+/* Ajuste de los enlaces dentro del submenú */
+.submenu .sidebar-nav-item { 
+  padding-left: 3rem; /* Indentación */
+  margin: 0 0.75rem 0.25rem 0.75rem; /* Margen ajustado */
+}
+
+
+/* =========================
+    Footer (Perfil y Logout)
+========================== */
+.sidebar-footer {
+  padding: 1rem 0.75rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sidebar-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar-footer li {
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-footer button, .sidebar-footer a { /* Clase target: .btn-profile y .btn-logout */
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background-color: transparent;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  position: relative;
+  text-decoration: none;
+}
+
+.sidebar-footer button:hover, .sidebar-footer a:hover {
+  background-color: var(--verde-sena-hover);
+  color: var(--verde-sena);
+}
+
+.sidebar-footer button .icon, .sidebar-footer a .icon {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-size: 22px; /* Aumenta el tamaño del ícono */
+}
+
+.sidebar-footer button:hover .icon, .sidebar-footer a:hover .icon {
+  color: var(--verde-sena);
+}
+
+/* Estilos Colapsados - Footer */
+.sidebar.closed .sidebar-footer button, .sidebar.closed .sidebar-footer a {
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+.sidebar.closed .sidebar-footer button .text, .sidebar.closed .sidebar-footer a .text {
+    opacity: 0;
+    width: 0;
+}
+
+/* Tooltip para cuando está cerrado */
+.sidebar.closed .sidebar-footer button::after, .sidebar.closed .sidebar-footer a::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 110%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #333;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.sidebar.closed .sidebar-footer button:hover::after, .sidebar.closed .sidebar-footer a:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.3s;
+}

@@ -1,0 +1,8 @@
+// src/enums/rol.enum.js
+export const RolEnum = {
+    APRENDIZ: 'APRENDIZ',
+    COORDINADOR: 'COORDINADOR',
+    MESA_AYUDA: 'MESA_AYUDA',
+    INSTRUCTOR: 'INSTRUCTOR',
+    ADMIN_EDUCATIVA: 'ADMIN_EDUCATIVO'
+};
